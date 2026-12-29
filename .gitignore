@@ -1,0 +1,7 @@
+.ever/
+.env*
+*.der
+*.pem
+!publisher.pem
+*.key
+ever-app-release.json

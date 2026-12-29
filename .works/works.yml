@@ -1,0 +1,10 @@
+version: 2
+kind: app
+name: 'one-app-example'
+spec:
+  appSpecVersion: 2
+  runtime:
+    form: static
+    static:
+      dir: public
+      notFound: 404
