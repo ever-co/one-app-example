@@ -4,16 +4,28 @@ This is a minimal, signed static App for testing a direct GitHub install. The pa
 
 ## Try it
 
-Use a build of Ever One that lists `install` in `ever-one --help`. With the Ever CLI on your path, `ever one` runs the same command. This example uses a preview feature.
-
-1. Obtain the [public verification key](publisher.pem) and save it as `publisher.pem`. Confirm its fingerprint through a channel you trust independently of this repository. A key distributed beside a package cannot establish trust on its own.
-2. Run the command below. Open the loopback address it prints, follow **View health check** and look for `{"status":"ok"}`. Keep the terminal open while using the app. Press Ctrl+C to stop.
+Use a preview build of Ever One that lists `install` in `ever-one --help`. With the Ever CLI on your path, run this from any folder.
 
 ```sh
-ever one install https://github.com/ever-co/one-app-example --publisher-key publisher.pem
+ever one install https://github.com/ever-co/one-app-example
 ```
 
-Add `--dry-run --json` to verify without starting the app. To select a version, use `https://github.com/ever-co/one-app-example/releases/tag/v1.0.0`. Use `--release-file ever-app-release.json` with that URL to check a downloaded release offline.
+With only the product binary, use `ever-one install` and the same URL.
+
+1. On first use, paste the full SHA-256 fingerprint of the publisher's public key when prompted. Get it independently from someone you trust. One fetches the key from the release tag and verifies the signed App before starting it. If you cannot confirm the fingerprint, leave the prompt blank to cancel.
+2. Choose whether to remember the publisher for this repository. If you do, run the same command next time or use `ever one app run one-app-example` to open the saved copy offline.
+3. Open the loopback address printed by One. Follow **View health check** and look for `{"status":"ok"}`. Keep the terminal open while using the App. Press Ctrl+C to stop.
+
+### Verify without starting
+
+If you already have the [public verification key](https://github.com/ever-co/one-app-example/blob/v1.0.0/publisher.pem) and have checked its fingerprint independently, save it as `publisher.pem` and run the following command.
+
+```sh
+ever one install https://github.com/ever-co/one-app-example/releases/tag/v1.0.0 \
+  --publisher-key publisher.pem --dry-run --json
+```
+
+For offline verification, download `ever-app-release.json` from the [release](https://github.com/ever-co/one-app-example/releases/tag/v1.0.0) and add `--release-file ever-app-release.json` to that command. The package digest for this release is `sha256:d27e82d8a6dc2fa06e46de109a163f8606c46f6dec1ff10dceff7b77aa200e8f`.
 
 ## Check the key
 
